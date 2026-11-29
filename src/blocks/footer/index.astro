@@ -38,10 +38,16 @@ const year = new Date().getFullYear();
   }
   .site-footer__nav ul {
     display: flex;
+    flex-wrap: wrap;
     gap: 1.5rem;
     list-style: none;
     margin: 0 0 0.75rem;
     padding: 0;
+  }
+  @media (max-width: 640px) {
+    .site-footer__nav ul {
+      gap: 0.5rem 1rem;
+    }
   }
   .site-footer__nav a {
     text-decoration: none;
