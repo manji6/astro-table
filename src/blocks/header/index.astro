@@ -32,6 +32,8 @@ const { rows } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
     /* 横方向の余白は.site-header-row(Base.astro側の共通コンテナ)が担うので、ここでは縦方向のみ。
        重複させると.site-header-rowの余白と二重にかかり、他の要素(パンくず・main等)と
        左右位置がずれる。 */
@@ -45,10 +47,16 @@ const { rows } = Astro.props;
   }
   .site-header__nav ul {
     display: flex;
+    flex-wrap: wrap;
     gap: 1.5rem;
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+  @media (max-width: 640px) {
+    .site-header__nav ul {
+      gap: 0.5rem 1rem;
+    }
   }
   .site-header__nav a {
     text-decoration: none;
