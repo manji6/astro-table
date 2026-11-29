@@ -79,6 +79,16 @@ npx wrangler deploy
 
 品質ゲート(lint/typecheck/unit/build/e2e)はGitHub Actions(`.github/workflows/ci.yml`)側で独立して実行される。mainブランチの保護ルール(必須ステータスチェック化)はGitHub側の設定作業として別途行うこと。
 
+### ルート"/"の挙動(root.behavior)
+
+`site.config.ts`の`root.behavior`で、ルート"/"へのアクセスの挙動を選べる。ビルド時に`dist/_redirects`が生成される。
+
+- `"default"`(既定): 常にデフォルトロケール(`/ja/`)へ302リダイレクトする
+- `"language"`: ブラウザの言語に合うロケールへ302リダイレクトし、合わなければデフォルトロケールへ302リダイレクトする
+- `"page"`: リダイレクトせず、`src/pages/index.astro`のルートページを表示する(`_redirects`は生成されない)
+
+注意: `_redirects`はCloudflareの機能であり、他のホスティングでは効かない。また、ロケールが1つだけの(単一言語の)サイトではどのモードでも無効(リダイレクトしない)。ローカルのdev/previewサーバーでも効かず、常にルートページが表示される。
+
 ## コントリビューション
 
 Issue・PR歓迎です。進め方は[`CONTRIBUTING.md`](./CONTRIBUTING.md)を参照してください。
