@@ -1,7 +1,10 @@
 ---
-// ルート"/"。本番(Cloudflare)ではpublic/_redirectsにより/ja/へ302
-// リダイレクトされるため実際には表示されないが、_redirectsはホスティング側の機能で
-// astroのdev/previewサーバーでは効かないため、ローカル確認用に実体を持たせておく。
+// ルート"/"。site.config.tsのroot.behaviorで本番(Cloudflare)での挙動が変わる。
+// - "page": リダイレクトせず、このページが本番でも表示される
+// - "default" / "language": ビルド時に生成されるdist/_redirectsにより、本番ではロケール別
+//   トップへ302リダイレクトされるため、このページは実際には表示されない
+// _redirectsはホスティング側の機能でastroのdev/previewサーバーでは効かないため、
+// ローカルではどのモードでもこのページが見える。
 // 「起動成功が分かるHello World的なページ + 主要導線」というIssue本文の要求を満たす。
 import Base from '../layouts/Base.astro';
 ---

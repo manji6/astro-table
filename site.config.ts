@@ -20,6 +20,15 @@ export interface SiteConfig {
   // カート・会員・お気に入り等、localStorageキーの先頭に付けるサイト固有のプレフィックス。
   // サイトごとに固有の名前を設定する(このテンプレートを使う側のサイト名等)。
   storagePrefix: string;
+  // ルート"/"へのアクセスの挙動。ビルド時にdist/_redirects(Cloudflareの機能)として生成される。
+  // 多言語(i18n)でロケールが2つ以上のときだけ有効。単一ロケールでは常にリダイレクトしない。
+  root: {
+    // - "default": 常にデフォルトロケールのトップへ302リダイレクトする(従来の動作)
+    // - "language": ブラウザの言語(Accept-Language)に合うロケールのトップへ302リダイレクトし、
+    //   どれにも合わなければデフォルトロケールへ302リダイレクトする
+    // - "page": リダイレクトせず、src/pages/index.astroのルートページをそのまま表示する
+    behavior: 'default' | 'language' | 'page';
+  };
 }
 
 const siteConfig: SiteConfig = {
@@ -34,6 +43,9 @@ const siteConfig: SiteConfig = {
     enabled: true,
   },
   storagePrefix: 'astro-table',
+  root: {
+    behavior: 'default',
+  },
 };
 
 export default siteConfig;
